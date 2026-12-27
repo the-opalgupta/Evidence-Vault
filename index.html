@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Evidence Vault</title>
+  <style>
+    [hidden] { display: none !important; }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f8fb;
+      color: #18263b;
+      font:
+        14px Arial,
+        sans-serif;
+    }
+    aside {
+      background: #101f34;
+      color: #bdc9db;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 232px;
+      padding: 0 16px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      margin-left: 232px;
+    }
+    header,
+    .row,
+    button,
+    label,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    .brand {
+      height: 74px;
+      padding: 0 12px;
+      border-bottom: 1px solid #ffffff17;
+    }
+    .brand {
+      font-size: 19px;
+      color: white;
+      letter-spacing: -0.6px;
+    }
+    .brand svg {
+      width: 31px;
+      height: 34px;
+      color: #4ee1c5;
+    }
+    header {
+      background: white;
+      border-color: #e3e8ef;
+      padding: 0 4%;
+      font-size: 13px;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+      flex: none;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #dbe1ea;
+      background: white;
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 500;
+      justify-content: center;
+    }
+    button:hover,
+    tr:hover {
+      background: #f0f6f8;
+    }
+    aside button,
+    nav button,
+    .plain {
+      background: none;
+      border: none;
+    }
+    aside button {
+      justify-content: start;
+      width: 100%;
+      padding: 13px;
+      gap: 13px;
+      margin-bottom: 4px;
+    }
+    aside button:hover,
+    aside .active {
+      background: #163d49;
+      color: #61e4cb;
+    }
+    small,
+    .muted,
+    th {
+      color: #69798f;
+    }
+    aside small {
+      display: block;
+      color: #8ea0ba;
+      letter-spacing: 1.5px;
+      font-size: 10px;
+      font-weight: bold;
+      margin: 32px 13px 14px;
+    }
+    .end {
+      margin-left: auto;
+    }
+    .bottom {
+      margin-top: auto;
+      border-top: 1px solid #ffffff20;
+      padding-top: 18px;
+    }
+    .primary {
+      background: #087f72;
+      color: white;
+      border-color: transparent;
+      font-weight: bold;
+      padding: 13px 18px;
+    }
+    .primary:hover {
+      background: #06675e;
+    }
+    .avatar,
+    .icon {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      background: #d7f5ef;
+      color: #08766c;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .icon {
+      border-radius: 9px;
+      width: 38px;
+      height: 40px;
+      flex: none;
+    }
+    .icon svg {
+      width: 21px;
+      height: 21px;
+    }
+    section {
+      padding: 36px 4%;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin: 0 0 8px;
+    }
+    h2 {
+      letter-spacing: -0.6px;
+      margin-top: 4px;
+    }
+    nav {
+      margin: 24px 0 20px;
+      border-bottom: 1px solid #dce3ec;
+      gap: 24px;
+    }
+    nav button {
+      border-radius: 0;
+      padding: 14px 2px;
+      color: #65748a;
+      border-bottom: 2px solid transparent;
+    }
+    nav .active {
+      border-color: #078678;
+      color: #07776b;
+      font-weight: bold;
+    }
+    nav span {
+      background: #e8eef4;
+      font-size: 12px;
+      padding: 3px 7px;
+      border-radius: 8px;
+    }
+    .active span,
+    .good {
+      background: #e0f6ee;
+      color: #087959;
+    }
+    label {
+      background: white;
+      border: 1px solid #dbe1ea;
+      border-radius: 8px;
+      padding-left: 13px;
+      color: #78869b;
+      flex: 1;
+      max-width: 420px;
+    }
+    label input {
+      border: none;
+      width: 100%;
+      min-width: 0;
+      color: #18263b;
+    }
+    .panel {
+      background: white;
+      border: 1px solid #dee5ed;
+      border-radius: 13px;
+      margin-top: 19px;
+      overflow: auto;
+      box-shadow: 0 2px 5px #18263b04;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: #fafbfd;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    td,
+    th {
+      padding: 15px 16px;
+      border-bottom: 1px solid #e9edf3;
+    }
+    td {
+      font-size: 13px;
+    }
+    td b {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    td small {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+    }
+    tr {
+      cursor: pointer;
+    }
+    tr:last-child td {
+      border: none;
+    }
+    .good {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      border-radius: 20px;
+      padding: 5px 9px;
+    }
+    .good svg {
+      width: 14px;
+      height: 14px;
+    }
+    .plain {
+      padding: 5px;
+      color: #77869a;
+    }
+    .foot {
+      padding: 17px;
+      font-size: 13px;
+      color: #62748a;
+    }
+    dialog {
+      border: none;
+      border-radius: 16px;
+      width: min(470px, 95vw);
+      padding: 28px;
+      color: inherit;
+      overflow-wrap: anywhere;
+    }
+    dialog::backdrop {
+      background: #0a172e80;
+    }
+    dialog input,
+    dialog select {
+      width: 100%;
+      margin: 7px 0 18px;
+    }
+    p,
+    pre {
+      line-height: 1.6;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #f5f7fb;
+      padding: 14px;
+      max-height: 220px;
+      overflow: auto;
+    }
+    #err {
+      color: #b42a43;
+    }
+    .case {
+      padding: 22px;
+      width: 100%;
+      justify-content: start;
+      border: 0;
+      border-bottom: 1px solid #eee;
+    }
+    .case:last-child {
+      border: 0;
+    }
+    @media (max-width: 900px) {
+      aside {
+        width: 68px;
+        padding: 0 6px;
+      }
+      aside span,
+      aside small {
+        display: none;
+      }
+      aside button {
+        justify-content: center;
+      }
+      .brand {
+        margin-bottom: 20px;
+      }
+      main {
+        margin-left: 68px;
+      }
+      .tools {
+        flex-wrap: wrap;
+      }
+      label {
+        flex-basis: 100%;
+        max-width: none;
+      }
+      header {
+        font-size: 0;
+        gap: 2px;
+      }
+      nav {
+        gap: 10px;
+        overflow: auto;
+      }
+      nav button {
+        white-space: nowrap;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      .primary {
+        padding: 11px;
+      }
+      .title {
+        flex-wrap: wrap;
+      }
+    }
+
+    .card {
+      padding: 24px;
+    }
+    .login {
+      max-width: 430px;
+      margin: 10vh auto;
+      padding: 32px;
+    }
+    .login svg {
+      color: #078678;
+      width: 42px;
+      height: 42px;
+    }
+    form input,
+    form select,
+    textarea {
+      display: block;
+      width: 100%;
+      margin: 8px 0 18px;
+    }
+    textarea {
+      border: 1px solid #dbe1ea;
+      border-radius: 8px;
+      padding: 10px;
+      font: inherit;
+    }
+    button {
+      white-space: nowrap;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .danger {
+      color: #b42a43;
+      background: #ffeded;
+    }
+    .entry {
+      border-bottom: 1px solid #e5eaf0;
+      padding: 16px 0;
+      break-inside: avoid;
+    }
+    .entry:last-child {
+      border: 0;
+    }
+    .entry p {
+      white-space: pre-wrap;
+      margin: 6px 0;
+    }
+    code,
+    .entry,
+    h1,
+    h2,
+    td {
+      overflow-wrap: anywhere;
+    }
+    code {
+      font-size: 12px;
+      color: #465971;
+    }
+    td:first-child {
+      white-space: normal;
+      min-width: 180px;
+      max-width: 340px;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .tiles b {
+      display: block;
+      font-size: 28px;
+      margin-top: 10px;
+    }
+    .tiles .panel {
+      padding: 18px;
+    }
+    aside {
+      overflow-y: auto;
+    }
+    aside button:focus-visible {
+      outline: 2px solid white;
+    }
+    aside button {
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    aside .bottom button {
+      white-space: normal;
+    }
+    .notice {
+      padding: 14px;
+      margin: 14px 0;
+      border-radius: 8px;
+      background: #e2f5f0;
+    }
+    #message {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #101f34;
+      color: white;
+      max-width: 90vw;
+      padding: 16px;
+      border-radius: 10px;
+      z-index: 5;
+    }
+    #message:empty {
+      display: none;
+    }
+    @media print {
+      aside,
+      header,
+      button,
+      #message,
+      .noPrint {
+        display: none !important;
+      }
+      main {
+        margin: 0;
+      }
+      section {
+        padding: 0;
+      }
+      .panel {
+        overflow: visible;
+        border: none;
+        box-shadow: none;
+      }
+      .entry {
+        font-size: 12px;
+      }
+    }
+    .entry {
+      border-left: 2px solid #d5ebe7;
+      padding-left: 14px;
+    }
+    .tiles .entry {
+      border-left: none;
+      padding-left: 0;
+    }
+    aside button {
+      padding: 11px;
+    }
+    summary {
+      cursor: pointer;
+    }
+  </style>
+  <body>
+    <div id="app"></div>
+    <dialog id="modal"></dialog>
+    <div role="status" id="message"></div>
+    <script>
+      const icons = {
+        ShieldCheck:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>',
+        Layers:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>',
+        FolderOpen:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>',
+        Star: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>',
+        History:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>',
+        Folder:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>',
+        Lock: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>',
+        KeyRound:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>',
+        ChevronRight:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>',
+        Box: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>',
+        Plus: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>',
+        Upload:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>',
+        Search:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>',
+        SlidersHorizontal:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg>',
+        ArrowDownUp:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"></path><path d="M7 20V4"></path><path d="m21 8-4-4-4 4"></path><path d="M17 4v16"></path></svg>',
+        FileText:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>',
+        Image:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>',
+        Sheet:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="3" x2="21" y1="15" y2="15"></line><line x1="9" x2="9" y1="9" y2="21"></line><line x1="15" x2="15" y1="9" y2="21"></line></svg>',
+        Mail: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>',
+        Braces:
+          '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>',
+        File: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>',
+        X: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>',
+      };
+      const $ = (id) => document.getElementById(id),
+        icon = (n) => icons[n],
+        esc = (s) =>
+          String(s)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;");
+      let token = sessionStorage.token || "",
+        s,
+        view = "Evidence",
+        cid = "",
+        eid = "",
+        timer;
+      const entries = Object.entries,
+        btn = (label, call, style = "", ic = "") =>
+          `<button class="${style}" onclick="${call}">${ic ? icon(ic) : ""}${label}</button>`;
+      function notify(msg) {
+        $("message").textContent = msg;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("message").textContent = ""), 5500);
+      }
+      async function api(path, body) {
+        const form = body instanceof FormData;
+        const r = await fetch("/" + path, {
+          method: body === undefined ? "GET" : "POST",
+          headers: {
+            authorization: token,
+            ...(form ? {} : { "Content-Type": "application/json" }),
+          },
+          body: form ? body : JSON.stringify(body),
+        });
+        if (!r.ok) {
+          if (r.status === 401) {
+            sessionStorage.clear();
+            location.reload();
+          }
+          if (path === "login" && r.status === 428) {
+            const otp = document.querySelector("input[name=otp]");
+            if (!otp) return location.reload();
+            otp.hidden = otp.disabled = false;
+            otp.required = true;
+            otp.focus();
+          }
+          let msg = await r.text();
+          try {
+            msg = JSON.parse(msg).detail;
+          } catch {}
+          throw Error(
+            typeof msg === "string" ? msg : "Check all required fields.",
+          );
+        }
+        return r.headers.get("content-type").includes("octet-stream")
+          ? r.blob()
+          : r.json();
+      }
+      window.onunhandledrejection = (e) => notify(e.reason.message);
+      function field(label, name, type = "text", extra = "") {
+        return `${label}<input name="${name}" type="${type}" required ${extra}>`;
+      }
+      function bind(form, fn) {
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          let b = e.submitter;
+          b.disabled = true;
+          try {
+            await fn(new FormData(form));
+            $("modal").close();
+            $("modal").innerHTML = "";
+          } catch (err) {
+            form.querySelector("p").textContent = err.message;
+            b.disabled = false;
+          }
+        };
+      }
+      function dialog(title, body, button, fn) {
+        $("modal").innerHTML =
+          btn(icon("X"), "$('modal').close()", "plain end") +
+          `<h2>${title}</h2><form>${body}<p style="color:#b42a43"></p><button class=primary>${button}</button></form>`;
+        $("modal").showModal();
+        bind($("modal").querySelector("form"), fn);
+      }
+      async function login() {
+        const first = (await api("setup")).first;
+        $("app").innerHTML =
+          `<div class="panel login">${icon("ShieldCheck")}<h1>Evidence Vault</h1><p class=muted>${first ? "Create the first examiner account. This account manages invitations." : "Sign in or enroll with an invitation."}</p><form>${field("Examiner ID", "name", "text", "maxlength=40")}${field("Password", "password", "password", 'minlength=12 placeholder="At least 12 characters"')}${first ? "" : '<input hidden disabled name=otp inputmode=numeric pattern="[0-9]{6}" maxlength=6 autocomplete=one-time-code placeholder="Six-digit authenticator code"><details><summary>New examiner?</summary><input name=invite placeholder="Invitation code"></details>'}<p style="color:#b42a43"></p><button class=primary>${first ? "Create administrator" : "Sign in or enroll"}</button></form></div>`;
+        const form = document.querySelector("form");
+        form.elements.name.addEventListener("input", () => {
+          const otp = form.elements.otp;
+          if (otp) {
+            otp.value = "";
+            otp.hidden = otp.disabled = true;
+            otp.required = false;
+          }
+        });
+        bind(form, async (f) => {
+          token = sessionStorage.token = (
+            await api("login", Object.fromEntries(f))
+          ).token;
+          await refresh();
+        });
+      }
+      async function logout() {
+        await api("logout", {});
+        sessionStorage.clear();
+        location.reload();
+      }
+      async function refresh() {
+        s = await api("state");
+        if (cid && !s.cases[cid]) go("Evidence");
+        else render();
+      }
+      function go(v, c = "", e = "") {
+        view = v;
+        cid = c;
+        eid = e;
+        render();
+      }
+      const pages = {
+        Overview: "Layers",
+        Evidence: "Layers",
+        Cases: "FolderOpen",
+        Transfers: "ArrowDownUp",
+        "Audit history": "History",
+        Reports: "FileText",
+        Examiners: "KeyRound",
+        Starred: "Star",
+      };
+      const starred = (id) => localStorage[s.name + ":" + id] === "yes";
+      function star(id) {
+        localStorage[s.name + ":" + id] = starred(id) ? "" : "yes";
+        render();
+      }
+      function render() {
+        $("app").innerHTML =
+          `<aside><b class="row brand">${icon("ShieldCheck")}<span>Evidence Vault</span></b><small>WORKSPACE</small>${entries(
+            pages,
+          )
+            .map(([v, i]) =>
+              btn(
+                "<span>" + v + "</span>",
+                "go('" + v + "')",
+                view === v ? "active" : "",
+                i,
+              ),
+            )
+            .join(
+              "",
+            )}<div class=bottom>${btn("<span>Sign out</span>", "logout()", "", "Lock")}</div></aside><main><header>Workspace ${icon("ChevronRight")}<b>${view}</b>${btn("Refresh", "refresh()", "plain end", "History")}<div class=avatar>${esc(s.name.slice(0, 2).toUpperCase())}</div>${esc(s.name)}</header><section id=body></section></main>`;
+        const items = entries(s.items).reverse(),
+          cases = entries(s.cases),
+          x = s.items[eid],
+          pending = items.filter(([i, x]) => x.pending);
+        let title = eid ? x.name : cid ? s.cases[cid] : view;
+        let action = btn("New case", "newCase()", "primary", "Plus");
+        if (view === "Evidence" && cases.length && !eid)
+          action = btn("Register evidence", "register()", "primary", "Plus");
+        if (eid)
+          action = btn("Case report", "report(cid)", "primary", "FileText");
+        if (view === "Examiners")
+          action =
+            Object.keys(s.keys)[0] === s.name
+              ? btn("Invite examiner", "invite()", "primary", "Plus")
+              : "";
+        if (
+          [
+            "Overview",
+            "Transfers",
+            "Starred",
+            "Audit history",
+            "Reports",
+          ].includes(view)
+        )
+          action = "";
+        let html = `<div class="row wrap"><div><h1>${esc(title)}</h1><div class=muted>${cid ? esc([cid, eid].filter(Boolean).join(" / ")) : "Digital evidence & chain of custody"}</div></div><div class=end>${action}</div></div>`;
+        if (view === "Overview") html += overview(items);
+        else if (view === "Cases" || view === "Reports") {
+          html +=
+            cases
+              .map(
+                ([i, n]) =>
+                  `<div class="panel card row wrap">${icon("Folder")}<b>${esc(n)}</b>${i} · ${items.filter(([k, x]) => x.case === i).length} files · ${s.retention[i] || "No review date"} ${s.name === s.admin ? btn("Manage", "manage('" + i + "')") : ""}${btn("Open", "go('Evidence','" + i + "')", "end")}${btn("Generate report", "report('" + i + "')", "", "FileText")}</div>`,
+              )
+              .join("") || empty();
+        } else if (view === "Examiners") {
+          html +=
+            `<p>Case access is managed under Cases. Only custodians can download originals.</p><div class="row wrap">${s.mfa ? "<b class=good>Authenticator enabled</b>" : btn("Enable MFA", "enroll()", "primary")}${btn("Export public keys", 'saveJSON(s.keys,"keys.json")')}</div>` +
+            entries(s.keys)
+              .map(
+                ([n, k], i) =>
+                  `<div class="panel card"><b>${esc(n)}</b> · ${i ? "Examiner" : "Administrator"}${controls(n)}<p>Ed25519 public key</p><code>${k}</code></div>`,
+              )
+              .join("");
+        } else if (view === "Audit history") {
+          html +=
+            `<div class=notice>Verified ${s.events.length} signed entries · Ed25519 / SHA-256</div><code>${s.head}</code>` +
+            historyHtml(s.events);
+        } else if (eid) {
+          const owner = x.owner === s.name;
+          html +=
+            `<div class="panel card">${statusBadge(x)}<p>Case · ${esc(s.cases[cid])} &nbsp; / &nbsp; Custodian · ${esc(x.owner)}</p><p>Source · ${esc(x.source)} · ${x.size} bytes</p><code>SHA-256 · ${x.sha256}</code><p>${x.pending ? "Awaiting acceptance from " + esc(x.pending) : ""}</p><div class="row wrap">${btn("Print label", "labelView()")}${op("Verify now", "verify")}${btn("Add note", "note()")}${owner ? op("Download", "download") + (x.pending ? op("Cancel offer", "cancel") : btn("Transfer", "offer()")) : ""}${x.pending === s.name ? op("Accept", "accept") + op("Decline", "decline") : ""}</div></div>` +
+            historyHtml(s.events.filter((b) => b.item === eid));
+        } else {
+          if (view === "Evidence" && !cid)
+            html +=
+              "<div class=tiles>" +
+              [
+                ["Registered files", items.length],
+                ["Cases", cases.length],
+                ["Pending transfers", pending.length],
+                [
+                  "Integrity failures",
+                  items.filter(([i, x]) => x.status === "Integrity failure")
+                    .length,
+                ],
+              ]
+                .map(
+                  ([n, v]) =>
+                    `<div class=panel><span class=muted>${n}</span><b>${v}</b></div>`,
+                )
+                .join("") +
+              "</div>";
+          const rows = items.filter(
+            ([i, x]) =>
+              (!cid || x.case === cid) &&
+              (view !== "Starred" || starred(i)) &&
+              (view !== "Transfers" || x.pending),
+          );
+          html += rows.length
+            ? `<div class="row wrap"><label>${icon("Search")}<input placeholder="Search files, IDs, hashes or custodians" oninput="filterRows()" id=q></label><select id=filter onchange="filterRows()"><option value="">All statuses</option><option>Registered</option><option>Verified</option><option>Integrity failure</option></select></div><div class=panel><table><thead><tr><th>Evidence</th><th>Case</th><th>Custodian</th><th>Last check</th><th></th></tr></thead><tbody>${rows.map(([i, x]) => `<tr data-id="${i}" onclick="go('Evidence','${x.case}','${i}')"><td><div class=row><div class=icon>${icon("FileText")}</div><div><b>${esc(x.name)}</b><small>${i} · ${x.date.slice(0, 10)}</small></div></div></td><td>${x.case}</td><td>${esc(x.owner)}${x.pending ? " → " + esc(x.pending) : ""}</td><td>${statusBadge(x)}</td><td>${btn(starred(i) ? "★" : "☆", "event.stopPropagation();star('" + i + "')", "plain")}</td></tr>`).join("")}</tbody></table></div>`
+            : empty();
+          if (view === "Transfers")
+            html += historyHtml(
+              s.events.filter((b) =>
+                [
+                  "Transfer offered",
+                  "Accepted",
+                  "Cancelled",
+                  "Declined",
+                ].includes(b.action),
+              ),
+            );
+        }
+        document.querySelectorAll("aside button").forEach((b) => {
+          b.title = b.textContent;
+          b.setAttribute("aria-label", b.title);
+        });
+        $("body").innerHTML = html;
+      }
+      function empty() {
+        return (
+          '<div class="panel card">' +
+          (!Object.keys(s.cases).length
+            ? "Create your first case to register evidence."
+            : "No matching records.") +
+          "</div>"
+        );
+      }
+      function filterRows() {
+        document.querySelectorAll("tbody tr").forEach((r) => {
+          let x = s.items[r.dataset.id];
+          r.hidden =
+            ($("filter").value && x.status !== $("filter").value) ||
+            !(r.textContent + JSON.stringify(x) + r.dataset.id)
+              .toLowerCase()
+              .includes($("q").value.toLowerCase());
+        });
+      }
+      function statusBadge(x) {
+        return (
+          '<span class="good ' +
+          (x.status === "Integrity failure" ? "danger" : "") +
+          '">' +
+          icon(x.status === "Verified" ? "ShieldCheck" : "File") +
+          x.status +
+          "</span>"
+        );
+      }
+      function historyHtml(events, chronological = false) {
+        return (
+          '<div class="panel card"><h2>Signed history</h2>' +
+          (chronological ? events : [...events].reverse())
+            .map(
+              (b) =>
+                `<div class=entry><div class="row wrap"><b>#${b.sequence} · ${esc(b.action)}</b> ${esc(b.actor)}${b.target ? " → " + esc(b.target) : ""}<small class=end>${b.time}</small></div><p>${b.case} ${b.item} ${esc(typeof b.detail === "string" ? b.detail : JSON.stringify(b.detail, null, 2))}</p></div>`,
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function newCase() {
+        dialog(
+          "Open case",
+          field("Case title", "detail"),
+          "Create case",
+          async (f) => {
+            let r = await api("cases", Object.fromEntries(f));
+            s = await api("state");
+            go("Evidence", r.id);
+          },
+        );
+      }
+      function register() {
+        dialog(
+          "Register evidence",
+          `Case<select name=case>${entries(s.cases)
+            .map(
+              ([i, n]) =>
+                `<option value="${i}" ${cid === i ? "selected" : ""}>${i} · ${esc(n)}</option>`,
+            )
+            .join(
+              "",
+            )}</select>${field("Source and collection details", "source")}${field("Original file · up to " + (s.limit / 1073741824).toFixed(2) + " GiB", "file", "file")}`,
+          "Register and hash",
+          async (f) => {
+            let r = await api("register", f);
+            s = await api("state");
+            go("Evidence", f.get("case"), r.id);
+          },
+        );
+      }
+      function op(label, a) {
+        return btn(label, "act('" + a + "')");
+      }
+      async function streamOriginal() {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: s.items[eid].name.replace(/[\\/]/g, "_"),
+        });
+        const r = await fetch("/items/" + eid + "/download", {
+          method: "POST",
+          headers: { authorization: token, "Content-Type": "application/json" },
+          body: "{}",
+        });
+        if (!r.ok) {
+          notify("Download blocked. Refresh and check integrity and custody.");
+          await refresh();
+          return;
+        }
+        const writer = await handle.createWritable();
+        await r.body.pipeTo(writer);
+        notify("Original saved");
+        await refresh();
+      }
+      async function act(a, data = {}) {
+        if (
+          a === "download" &&
+          window.showSaveFilePicker &&
+          s.items[eid].size > 25000000
+        )
+          return streamOriginal();
+        try {
+          let r = await api("items/" + eid + "/" + a, data);
+          if (a === "download") save(r, s.items[eid].name);
+          if (a === "verify")
+            notify(
+              r.ok
+                ? "SHA-256 matches the registered file."
+                : "Integrity failure",
+            );
+        } finally {
+          await refresh();
+        }
+      }
+      function note() {
+        dialog(
+          "Examiner note",
+          "Observation<textarea name=detail rows=5 required></textarea>",
+          "Sign and save",
+          (f) => act("note", Object.fromEntries(f)),
+        );
+      }
+      function offer() {
+        let names = s.members[cid].filter(
+          (n) => n !== s.name && !s.disabled[n],
+        );
+        if (!names.length)
+          return notify(
+            "An administrator must grant another examiner access under Cases first.",
+          );
+        dialog(
+          "Offer custody",
+          "Recipient<select name=target>" +
+            names.map((n) => "<option>" + esc(n) + "</option>").join("") +
+            "</select>" +
+            field("Reason and handoff location", "detail"),
+          "Sign offer",
+          (f) => act("offer", Object.fromEntries(f)),
+        );
+      }
+      async function invite() {
+        let r = await api("invite", {});
+        dialog(
+          "Single-use invitation",
+          'Share privately. Expires in 15 minutes.<input readonly value="' +
+            r.code +
+            '">',
+          "Done",
+          () => refresh(),
+        );
+      }
+      function save(blob, name) {
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      }
+      function saveJSON(x, name) {
+        save(
+          new Blob([JSON.stringify(x, null, 2)], { type: "application/json" }),
+          name,
+        );
+      }
+      let archive, caseFile;
+      async function report(id) {
+        let r = await api("report/" + id, {});
+        s.keys = r.keys;
+        archive = r.ledger ? { events: r.ledger } : null;
+        caseFile = r.signed;
+        let events = r.events.map((e) => e.body).filter((b) => b.case === id);
+        $("body").innerHTML =
+          `<h1>Chain of custody report</h1><h2>${id} · ${esc(events[0].detail)}</h2><p>Generated by ${esc(events.at(-1).actor)} · ${events.at(-1).time}</p><div class="row wrap noPrint">${btn("Print / Save PDF", "print()", "primary")}${btn("Signed case JSON", 'saveJSON(caseFile,"case.json")')}${archive ? btn("Full ledger (all cases)", 'saveJSON(archive,"ledger.json")') : ""}${btn("Public keys", 'saveJSON(s.keys,"keys.json")')}</div><p class=noPrint>The signed case file contains only this case. Protect all exports.</p><p>Ed25519 signatures checked · SHA-256 ledger head</p><code>${r.head}</code>${entries(
+            r.items,
+          )
+            .filter(([i, x]) => x.case === id)
+            .map(
+              ([i, x]) =>
+                `<div class=entry><b>${i} · ${esc(x.name)}</b> ${statusBadge(x)}<p>Custodian · ${esc(x.owner)} ${x.pending ? " · Offered to " + esc(x.pending) : ""}</p><code>${x.sha256}</code></div>`,
+            )
+            .join("")}${historyHtml(events, true)}`;
+      }
+
+      function overview(items) {
+        const chart = (title, buckets) =>
+          '<div class="panel card"><h2>' +
+          title +
+          "</h2>" +
+          entries(buckets)
+            .map(
+              ([k, n]) =>
+                `<div class=entry>${esc(k)} · <b>${n}</b><div style="margin-top:8px;background:#e4ecf2;border-radius:6px"><div style="height:9px;background:#087f72;border-radius:6px;width:${(100 * n) / Math.max(1, ...Object.values(buckets))}%"></div></div></div>`,
+            )
+            .join("") +
+          "</div>";
+        let count = (field) => {
+          let obj = Object.create(null);
+          for (let [, x] of items) obj[x[field]] = (obj[x[field]] || 0) + 1;
+          return obj;
+        };
+        let dates = {},
+          due = entries(s.retention).filter(
+            ([id, d]) =>
+              d &&
+              d !== "Legal hold" &&
+              d <= new Date().toISOString().slice(0, 10),
+          );
+        for (let b of s.events) {
+          let d = b.time.slice(0, 10);
+          dates[d] = (dates[d] || 0) + 1;
+        }
+        return `<div class=notice>${items.reduce((sum, [, x]) => sum + x.size, 0).toLocaleString()} bytes · ${due.length} retention reviews due ${due.map(([i]) => i).join(", ")}</div><div class=tiles>${chart("Integrity", count("status"))}${chart("Custody", count("owner"))}${chart("Events by day", Object.fromEntries(entries(dates).slice(-7)))}</div><h2>Investigation timeline</h2><select onchange="timeline(this.value)"><option value="">All cases</option>${entries(
+          s.cases,
+        )
+          .map(
+            ([i, n]) =>
+              '<option value="' + i + '">' + i + " · " + esc(n) + "</option>",
+          )
+          .join(
+            "",
+          )}</select><div id=timeline>${historyHtml(s.events.filter((b) => b.case))}</div>`;
+      }
+      function timeline(id) {
+        $("timeline").innerHTML = historyHtml(
+          s.events.filter((b) => b.case && (!id || b.case === id)),
+        );
+      }
+      function controls(n) {
+        let state = s.disabled[n] || "Active";
+        return (
+          "<p>" +
+          state +
+          "</p>" +
+          (n === s.admin || s.name !== s.admin || state === "Revoked"
+            ? ""
+            : '<div class="row wrap">' +
+              [state === "Active" ? "Suspended" : "Reactivated", "Revoked"]
+                .map((op) =>
+                  btn(
+                    {
+                      Suspended: "Suspend",
+                      Reactivated: "Reactivate",
+                      Revoked: "Revoke permanently",
+                    }[op],
+                    "changeUser('" + n + "','" + op + "')",
+                  ),
+                )
+                .join("") +
+              "</div>")
+        );
+      }
+      function changeUser(n, op) {
+        dialog(
+          n + " · " + op,
+          field("Reason", "detail"),
+          "Confirm",
+          async (f) => {
+            await api("admin/" + op, { target: n, detail: f.get("detail") });
+            await refresh();
+          },
+        );
+      }
+      function manage(id) {
+        let members = s.members[id];
+        dialog(
+          id + " · Case policy",
+          "<p>Access · " +
+            esc(members.join(", ")) +
+            '</p><select name=op onchange="policyFields(this.value)"><option value=grant>Grant access</option><option value=remove>Remove access</option><option value=date>Set retention review date</option><option value=hold>Place legal hold</option></select><div id=policy></div>',
+          "Save policy",
+          async (f) => {
+            let op = f.get("op");
+            await api(
+              "cases/" +
+                id +
+                "/" +
+                (["date", "hold"].includes(op) ? "retention" : op),
+              {
+                target: f.get("target") || "",
+                detail: f.get("detail") || "Legal hold",
+              },
+            );
+            await refresh();
+          },
+        );
+        window.policyFields = (op) => {
+          $("policy").innerHTML =
+            op === "hold"
+              ? "Preserve indefinitely until a new review date is set."
+              : op === "date"
+                ? field("Review on", "detail", "date")
+                : "Examiner<select required name=target>" +
+                  Object.keys(s.keys)
+                    .filter(
+                      (n) =>
+                        n !== s.admin &&
+                        (op === "remove"
+                          ? members.includes(n)
+                          : !members.includes(n) && !s.disabled[n]),
+                    )
+                    .map((n) => "<option>" + esc(n) + "</option>")
+                    .join("") +
+                  "</select>" +
+                  field("Reason", "detail");
+        };
+        policyFields("grant");
+      }
+      async function enroll() {
+        let r = await api("mfa", {});
+        dialog(
+          "Enable authenticator",
+          '<p>Save this secret securely. There is no reset option.</p><img width=180 src="' +
+            r.qr +
+            '"><p><code>' +
+            r.key +
+            "</code></p>" +
+            field("Six-digit code", "detail", "text", 'inputmode=numeric pattern="[0-9]{6}" maxlength=6'),
+          "Enable MFA",
+          async (f) => {
+            await api("mfa", Object.fromEntries(f));
+            await refresh();
+          },
+        );
+      }
+      async function labelView() {
+        let r = await api("label/" + eid);
+        $("body").innerHTML =
+          `<div class="panel card"><h2>${cid} · ${eid}</h2><img width=150 src="${r.qr}"><img width=210 src="${r.barcode}"><p>${esc(s.items[eid].name)}</p><code>${s.items[eid].sha256}</code></div><div class=row>${btn("Print", "print()", "primary")}${btn("Return", "render()")}</div>`;
+      }
+      token ? refresh() : login();
+    </script>
+  </body>
+</html>
+<!--ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
